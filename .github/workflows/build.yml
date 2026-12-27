@@ -1,0 +1,173 @@
+name: V0 cloud build matrix
+
+# Stage-0 V0/V7: prove the frozen toolchain + full dependency set
+# (pdfrx 3.9.1 + ratex_flutter 0.1.16) builds on every target.
+# No secrets are used; fake data only.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.50.4"
+
+jobs:
+  web:
+    name: Web (JS release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Scaffold platforms (frozen SDK templates)
+        run: bash tool/scaffold.sh
+      - run: flutter --version
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - name: Build Web release
+        run: flutter build web --release
+      - name: Record Web bundle size
+        run: |
+          du -sh build/web
+          ls -la build/web
+          find build/web -type f -printf '%s %p\n' | sort -nr | head -20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-release
+          path: build/web
+          retention-days: 7
+      - name: Upload generated platform scaffold
+        uses: actions/upload-artifact@v4
+        with:
+          name: platform-scaffold
+          path: |
+            android
+            ios
+            macos
+            windows
+            web
+            .metadata
+          retention-days: 7
+          include-hidden-files: true
+
+  web-wasm:
+    name: Web (WASM release, pdfrx path)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: bash tool/scaffold.sh
+      - run: flutter pub get
+      - name: Build Web WASM release
+        run: flutter build web --wasm --release
+      - name: Record WASM bundle size
+        run: |
+          du -sh build/web
+          find build/web -type f -printf '%s %p\n' | sort -nr | head -20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-wasm-release
+          path: build/web
+          retention-days: 7
+
+  android:
+    name: Android APK (release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: bash tool/scaffold.sh
+      - run: flutter pub get
+      - name: Build APK release (full deps incl. native libs)
+        run: flutter build apk --release
+      - name: Record APK size and bundled ABIs
+        run: |
+          ls -lh build/app/outputs/flutter-apk/app-release.apk
+          unzip -l build/app/outputs/flutter-apk/app-release.apk | grep -E 'lib/[^/]+/' | awk '{print $4}' | cut -d/ -f2 | sort -u
+          unzip -l build/app/outputs/flutter-apk/app-release.apk | grep -E '\.so$' | head -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 7
+
+  ios:
+    name: iOS (release, no codesign)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: bash tool/scaffold.sh
+      - run: flutter pub get
+      - name: Build iOS release without signing
+        run: flutter build ios --release --no-codesign
+      - name: Record app size
+        run: du -sh build/ios/iphoneos/Runner.app || true
+
+  macos:
+    name: macOS (release)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: bash tool/scaffold.sh
+      - run: flutter config --enable-macos-desktop
+      - run: flutter pub get
+      - name: Build macOS release
+        run: flutter build macos --release
+      - name: Record app size
+        run: du -sh build/macos/Build/Products/Release/*.app || true
+
+  windows:
+    name: Windows (release)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Enable Developer Mode (pdfrx needs symlinks on Windows)
+        run: reg add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppModelUnlock" /t REG_DWORD /f /v AllowDevelopmentWithoutDevLicense /d 1 || true
+      - run: bash tool/scaffold.sh
+      - run: flutter config --enable-windows-desktop
+      - run: flutter pub get
+      - name: Build Windows release
+        run: flutter build windows --release
+      - name: Record bundle size
+        run: du -sh build/windows/x64/runner/Release || true
