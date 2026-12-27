@@ -1,0 +1,35 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+pubspec.lock
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Platform build output
+android/.gradle/
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+macos/Pods/
+macos/.symlinks/
+windows/flutter/ephemeral/
+macos/flutter/ephemeral/
+ios/Flutter/ephemeral/
+
+# Secrets / local config: never commit
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+*.p12
+*.mobileprovision
+secrets/
+
+# OS
+.DS_Store
+Thumbs.db

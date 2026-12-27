@@ -1,0 +1,85 @@
+name: linverse_flutter_spike
+description: "Linverse Flutter stage-0 validation spike. Fake data only, no secrets, not the production app."
+publish_to: "none"
+version: 0.0.1+1
+
+# V0 toolchain freeze (2026-12-28, see docs/V0-toolchain.md).
+# Exact pins on purpose: version changes must re-run affected validation items.
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # PDF: supports Android/iOS/Windows/macOS/Linux/Web(WASM). Requires Flutter 3.50 / Dart 3.14, iOS 15+, macOS 12+.
+  pdfrx: 3.9.1
+  # Formula (native only): Dart FFI, Android/iOS/Windows/macOS/Linux. NO Web support.
+  # Web build uses a conditional-import stub; see docs/V0-toolchain.md BLOCKER-1.
+  ratex_flutter: 0.1.16
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sample.pdf
+  # ratex_flutter requires the host app to declare its KaTeX fonts explicitly.
+  fonts:
+    - family: KaTeX_AMS
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_AMS-Regular.ttf
+    - family: KaTeX_Caligraphic
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Caligraphic-Regular.ttf
+        - asset: packages/ratex_flutter/fonts/KaTeX_Caligraphic-Bold.ttf
+          weight: 700
+    - family: KaTeX_Fraktur
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Fraktur-Regular.ttf
+        - asset: packages/ratex_flutter/fonts/KaTeX_Fraktur-Bold.ttf
+          weight: 700
+    - family: KaTeX_Main
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Main-Regular.ttf
+        - asset: packages/ratex_flutter/fonts/KaTeX_Main-Bold.ttf
+          weight: 700
+        - asset: packages/ratex_flutter/fonts/KaTeX_Main-Italic.ttf
+          style: italic
+        - asset: packages/ratex_flutter/fonts/KaTeX_Main-BoldItalic.ttf
+          weight: 700
+          style: italic
+    - family: KaTeX_Math
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Math-Italic.ttf
+          style: italic
+        - asset: packages/ratex_flutter/fonts/KaTeX_Math-BoldItalic.ttf
+          weight: 700
+          style: italic
+    - family: KaTeX_SansSerif
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_SansSerif-Regular.ttf
+        - asset: packages/ratex_flutter/fonts/KaTeX_SansSerif-Bold.ttf
+          weight: 700
+        - asset: packages/ratex_flutter/fonts/KaTeX_SansSerif-Italic.ttf
+          style: italic
+    - family: KaTeX_Script
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Script-Regular.ttf
+    - family: KaTeX_Typewriter
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Typewriter-Regular.ttf
+    - family: KaTeX_Size1
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Size1-Regular.ttf
+    - family: KaTeX_Size2
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Size2-Regular.ttf
+    - family: KaTeX_Size3
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Size3-Regular.ttf
+    - family: KaTeX_Size4
+      fonts:
+        - asset: packages/ratex_flutter/fonts/KaTeX_Size4-Regular.ttf
