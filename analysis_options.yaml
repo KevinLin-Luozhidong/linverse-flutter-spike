@@ -3,3 +3,10 @@ analyzer:
     # Flutter 3.50 deprecates bundled Material in favour of material_ui;
     # deprecation is not a build failure for this spike.
     deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
