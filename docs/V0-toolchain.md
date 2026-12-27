@@ -102,8 +102,29 @@ pdfrx 3.9.1 + ratex_flutter 0.1.16 真依赖与假 PDF/公式代码。
 
 ## 6. 云构建结果
 
-（触发后回填：run 链接、各 job PASS/FAIL、包大小、失败日志要点。
-故障类失败按死路登记复查，不判死刑。）
+**BLOCKED（2026-12-28，未能触发）**：workflow 文件推不上 GitHub，三条路实测：
+
+1. `git push`（gh OAuth token）：被拒
+   `refusing to allow an OAuth App to create or update workflow
+   .github/workflows/build.yml without workflow scope`。
+   现 token scopes 只有 delete_repo / gist / read:org / repo，缺 workflow。
+2. SSH：VM 的 id_ed25519 未登记到 GitHub 账号，Permission denied (publickey)。
+3. GitHub 连接器（Muse GitHub App）snapshot push：403
+   `Resource not accessible by integration`——App 未选入这个新建仓
+   （读公开仓可以，写不行）。
+
+已成功推送：骨架提交 a892f70（不含 workflow）到公开仓 main。
+workflow 提交 cc3f281 在本地 main，未推送；文件在
+`.github/workflows/build.yml`，内容完整待推。
+
+解卡任选其一（都只需用户一次操作，之后助手推 workflow 并触发矩阵）：
+- A. 终端跑 `gh auth refresh -h github.com -s workflow` 做设备授权，给 token 补 workflow scope；
+- B. 在 Muse 的 GitHub 连接器仓库选择里勾选 linverse-flutter-spike；
+- C. 在 GitHub 网页端手动新建 `.github/workflows/build.yml` 并粘贴本地文件内容。
+
+解卡后：`git push` 本地 main → Actions 自动触发六 job 矩阵 → 结果回填本节
+（run 链接、各 job PASS/FAIL、包大小、APK ABI 清单、scaffold artifact 回收提交）。
+故障类失败按死路登记复查，不判死刑。
 
 ## 7. 本轮判定
 
@@ -114,5 +135,5 @@ pdfrx 3.9.1 + ratex_flutter 0.1.16 真依赖与假 PDF/公式代码。
 | 验证仓骨架（无密钥假数据） | PASS（见第 5 节扫描） |
 | pdfrx Web 支持（声明层） | PASS（6/6 平台含 Web WASM；运行时大陆可达 NOT_TESTED） |
 | ratex_flutter Web 支持 | **FAIL/BLOCKED**（结构性不支持，见 BLOCKER-1） |
-| 云构建矩阵 | 见第 6 节回填 |
+| 云构建矩阵 | **BLOCKED**（workflow 推不上，见第 6 节三条实测与解卡法） |
 | V1 Web 公式渲染 | NOT_TESTED（被 BLOCKER-1 挡住） |
