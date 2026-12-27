@@ -1,0 +1,2911 @@
+{
+  "title": "Linverse Flutter 阶段0 V1 公式样本冻结清单",
+  "frozen_at": "2026-12-28T00:05:06+08:00",
+  "plan": "Linverse-阶段0详细计划-20261227.md V1 + 第九至十一章",
+  "target_counts": {
+    "math": 80,
+    "chem_ce_pu": 60,
+    "physics_unit_vect": 30,
+    "matrix_chinese_long": 30,
+    "total": 200
+  },
+  "actual_counts": {
+    "math": 80,
+    "chem_ce_pu": 60,
+    "physics_unit_vect": 30,
+    "matrix_chinese_long": 30,
+    "total": 200
+  },
+  "method": "从 ~/workspace/linverse 内真实材料抽取：教材 KB chunk（final_chunks.jsonl；FAQ 验收材料已扫描、无独立入选条）、化学/物理选修教材图片描述 formulas/relations 字段、代码提示词示例、后端/前端测试。只保留公式本身，来源记相对路径，不含账号/个人信息/教材正文段落。",
+  "normalization_disclosure": "仓内字面 \\pu、\\unit、\\vect 使用次数为 0（\\unit/\\vect 仅在 frontend/src/math.ts 定义为宏，\\ce 字面仅数条）；化学层把真实 plain 化学式/方程式（Unicode 上下标、→/⇌/↑/↓）转写为 \\ce{...}、真实数量转写为 \\pu{...}；物理层把真实 \\vec/\\overrightarrow 转写为 \\vect{...}、\\mathrm{单位}/plain 数量转写为 \\unit{...}。每条 original 保留原文、normalization 标明转写类型，未编造公式内容。",
+  "gaps": [
+    "字面 \\pu/\\unit/\\vect 在 ~/workspace/linverse 全部文本中 0 条，已按上条归一化转写并留痕",
+    "字面 pmatrix/bmatrix/matrix 环境 0 条；矩阵层以 cases/aligned 环境 + 中文混排 + 长方程式凑层，features 逐条标明",
+    "KaTeX 本地渲染校验 NOT_TESTED：frontend/node_modules 无 katex 包，本次只做括号配平与去重检查"
+  ],
+  "grading_note": "判读分级（第九/十章）：语义正确 / 排版差异 / 渲染失败 / 渲染成功但语义错误（正负号、上下标、电荷、单位、反应条件）；core=true 为核心公式零容错。",
+  "samples_sha256": "1379cabe2d1996627d802b806428be7050c1384d07c4cc0895810e384fdeafb4",
+  "samples": [
+    {
+      "id": "M001",
+      "category": "math",
+      "latex": "\\cos(\\frac{\\pi}{2}-\\alpha)=\\sin \\alpha",
+      "original": "\\cos(\\frac{\\pi}{2}-\\alpha)=\\sin \\alpha",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "frac"
+      ],
+      "sha256": "2f16b836c1ac82ef41313247b70edc5a88143ee4f486e9c367a9961bced2460d"
+    },
+    {
+      "id": "M002",
+      "category": "math",
+      "latex": "\\sin 50^\\circ(1+\\sqrt{3}\\tan 10^\\circ)",
+      "original": "\\sin 50^\\circ(1+\\sqrt{3}\\tan 10^\\circ)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "sqrt"
+      ],
+      "sha256": "3fbdcc8f92b5cee7701541718ebb28564badc8d857bf7fd9c729dc12f0dc7632"
+    },
+    {
+      "id": "M003",
+      "category": "math",
+      "latex": "\\sin^4 x+\\cos^4 x=1-2\\sin^2 x\\cos^2 x",
+      "original": "\\sin^4 x+\\cos^4 x=1-2\\sin^2 x\\cos^2 x",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "trig"
+      ],
+      "sha256": "df7df5699d265d91e9bf20ffbf141d2d2f69a0d0243331092c4f39ea8d32436b"
+    },
+    {
+      "id": "M004",
+      "category": "math",
+      "latex": "\\log_2 (4^7 \\times 2^5)=\\log_2 4^7 + \\log_2 2^5",
+      "original": "\\log_2 (4^7 \\times 2^5)=\\log_2 4^7 + \\log_2 2^5",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "log"
+      ],
+      "sha256": "047f8b54a4520128ea1a45d3fef13e2759dae962b5970b23b02e347a646cdfdd"
+    },
+    {
+      "id": "M005",
+      "category": "math",
+      "latex": "x\\in\\{n\\mid n=2k, k\\in\\mathbf{N}_+\\}",
+      "original": "x\\in\\{n\\mid n=2k, k\\in\\mathbf{N}_+\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "set"
+      ],
+      "sha256": "bd902251c3095806e84f3b6567f2ed741f30992b1f6858bebcca57945df16a6f"
+    },
+    {
+      "id": "M006",
+      "category": "math",
+      "latex": "\\{y|-1\\leqslant y\\leqslant 2, y\\neq 0\\}",
+      "original": "\\{y|-1\\leqslant y\\leqslant 2, y\\neq 0\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "inequality"
+      ],
+      "sha256": "248f7103f4d7fbf18cb79f82b075b11a492cd59d914dd399bc1e2f212f21251f"
+    },
+    {
+      "id": "M007",
+      "category": "math",
+      "latex": "\\theta=90^\\circ-|\\varphi-\\delta|",
+      "original": "\\theta=90^\\circ-|\\varphi-\\delta|",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "angle"
+      ],
+      "sha256": "f7168f9700291dae6029b6518c3b55134960dbe3dbba13cab943c65f8f78c9c8"
+    },
+    {
+      "id": "M008",
+      "category": "math",
+      "latex": "\\theta=\\theta_0+(\\theta_1-\\theta_0)e^{-kt}",
+      "original": "\\theta=\\theta_0+(\\theta_1-\\theta_0)e^{-kt}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "greek"
+      ],
+      "sha256": "b27d7f6d30cbeb74964faa0c37359956518769b908155774b23a2a2daf60f7c7"
+    },
+    {
+      "id": "M009",
+      "category": "math",
+      "latex": "g(x)=1\\ 000\\times278\\times1.11^x",
+      "original": "g(x)=1\\ 000\\times278\\times1.11^x",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "function"
+      ],
+      "sha256": "32e20f5c621ee512c78bafa739e618d228ffb87770ccca4dd8db7117f767346e"
+    },
+    {
+      "id": "M010",
+      "category": "math",
+      "latex": "y=55\\ 196e^{0.021\\ 876t},",
+      "original": "y=55\\ 196e^{0.021\\ 876t},",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "exponent"
+      ],
+      "sha256": "f8fc330172358e0e513b448fe6c3cb484239229cb85b98b3d6c88a0a30e048ed"
+    },
+    {
+      "id": "M011",
+      "category": "math",
+      "latex": "\\overset{\\frown}{PP_1}",
+      "original": "\\overset{\\frown}{PP_1}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "subscript"
+      ],
+      "sha256": "2c407427d2dd24ed4f593d1a88d226c1e18a9a5936809ab847b365ac46c1390d"
+    },
+    {
+      "id": "M012",
+      "category": "math",
+      "latex": "n!=1\\times2\\times3\\times4\\times\\cdots\\times n",
+      "original": "n!=1\\times2\\times3\\times4\\times\\cdots\\times n",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "equation"
+      ],
+      "sha256": "9be4f2e9884cf9b06a9032387938e304a50181f1f9148b2f142fe1f12a347602"
+    },
+    {
+      "id": "M013",
+      "category": "math",
+      "latex": "g(14)-f(14)\\approx347\\ 303",
+      "original": "g(14)-f(14)\\approx347\\ 303",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "other"
+      ],
+      "sha256": "b743d0e1c51ff647a056df9d9fba3ec154872e2c532a94c234d5a1d157eef6a3"
+    },
+    {
+      "id": "M014",
+      "category": "math",
+      "latex": "y=((\\frac{1}{2})^{\\frac{1}{5\\ 730}})^x",
+      "original": "y=((\\frac{1}{2})^{\\frac{1}{5\\ 730}})^x",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "frac"
+      ],
+      "sha256": "fb8fb0746f648e0e974b7e8f1e387cf3cbd0c1364ff46f95837c74e648704b30"
+    },
+    {
+      "id": "M015",
+      "category": "math",
+      "latex": "y=(\\sqrt{x})^2=x(x\\in\\{x|x\\geqslant0\\})",
+      "original": "y=(\\sqrt{x})^2=x(x\\in\\{x|x\\geqslant0\\})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "sqrt"
+      ],
+      "sha256": "127533ecb8f47e51e58517c7cf85d2b85c22d37d9afe0ad4f5dd00c682c0f39a"
+    },
+    {
+      "id": "M016",
+      "category": "math",
+      "latex": "\\sin(x+2k\\pi)=\\sin x(k\\in\\mathbf{Z})",
+      "original": "\\sin(x+2k\\pi)=\\sin x(k\\in\\mathbf{Z})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "trig"
+      ],
+      "sha256": "c6dfd65793c92f49cc5c422dbc06862f76095b88da7908ae1fd4ef2c552c7f2b"
+    },
+    {
+      "id": "M017",
+      "category": "math",
+      "latex": "y=\\log_71000+1\\approx4.55<5",
+      "original": "y=\\log_71000+1\\approx4.55<5",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "log"
+      ],
+      "sha256": "d715b6e55c323445b226055d934db933861225bb03481a91a0a37b18fd6cae13"
+    },
+    {
+      "id": "M018",
+      "category": "math",
+      "latex": "\\alpha=2k\\pi+\\beta(k\\in\\mathbf{Z})",
+      "original": "\\alpha=2k\\pi+\\beta(k\\in\\mathbf{Z})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "set"
+      ],
+      "sha256": "aeb304c7982d4947169d5be9241fabcc82608c326a5688f21cea020a0c0f0d6c"
+    },
+    {
+      "id": "M019",
+      "category": "math",
+      "latex": "0\\leqslant\\alpha\\leqslant\\pi",
+      "original": "0\\leqslant\\alpha\\leqslant\\pi",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "inequality"
+      ],
+      "sha256": "a6c5cce8f20f3f3cb3ea190e6fcef459ff9f3616251debc673c6f620548a795f"
+    },
+    {
+      "id": "M020",
+      "category": "math",
+      "latex": "0^\\circ\\sim360^\\circ",
+      "original": "0^\\circ\\sim360^\\circ",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "angle"
+      ],
+      "sha256": "1ed03728c6fc951d6b2158e5b6a27cdfb3aef1670802fb287187471705a15369"
+    },
+    {
+      "id": "M021",
+      "category": "math",
+      "latex": "\\omega x+\\varphi",
+      "original": "\\omega x+\\varphi",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "greek"
+      ],
+      "sha256": "972f2d01cd622340d2807bccb30a0c946a7aa0f21b5b031a9729cd010b9c892d"
+    },
+    {
+      "id": "M022",
+      "category": "math",
+      "latex": "[g(x)]^{2}-[f(x)]^{2}=1",
+      "original": "[g(x)]^{2}-[f(x)]^{2}=1",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "function"
+      ],
+      "sha256": "1f91063788ccb5d8a35b865ea39b3e1a04356cb3fe6197062a59c82d7ad48d3f"
+    },
+    {
+      "id": "M023",
+      "category": "math",
+      "latex": "a^m \\div a^n = a^{m-n}",
+      "original": "a^m \\div a^n = a^{m-n}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "exponent"
+      ],
+      "sha256": "6aa1bb447862478d946ad6c5105c4d588a5af0b1c67061fefd359310992b57d8"
+    },
+    {
+      "id": "M024",
+      "category": "math",
+      "latex": "P_2(x_2,y_2)",
+      "original": "P_2(x_2,y_2)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "subscript"
+      ],
+      "sha256": "ea9e07af16caf17fa710a2856a7af2ef59bfddc52942ad6a60ec9601e3e6aca7"
+    },
+    {
+      "id": "M025",
+      "category": "math",
+      "latex": "B=\\{x|(x-4)(x-1)=0\\}",
+      "original": "B=\\{x|(x-4)(x-1)=0\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "equation"
+      ],
+      "sha256": "745e2fddc26a71b90a27de112931db1f887ab12a9ae908658ea84b69a71118bd"
+    },
+    {
+      "id": "M026",
+      "category": "math",
+      "latex": "\\overset{\\frown}{AB}",
+      "original": "\\overset{\\frown}{AB}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "other"
+      ],
+      "sha256": "c0cb7627d3754af48d4219df730290301c097a2ea6119623ca70c9af008b3c6c"
+    },
+    {
+      "id": "M027",
+      "category": "math",
+      "latex": "\\frac{\\tan 108^\\circ}{\\cos 305^\\circ}",
+      "original": "\\frac{\\tan 108^\\circ}{\\cos 305^\\circ}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "frac"
+      ],
+      "sha256": "c45017756ee9cf7e0e9dd904896b31b6a63a536b6a8946a5653610a992cbd7c8"
+    },
+    {
+      "id": "M028",
+      "category": "math",
+      "latex": "f(x_1)-f(x_2)=\\sqrt{x_1}-\\sqrt{x_2}",
+      "original": "f(x_1)-f(x_2)=\\sqrt{x_1}-\\sqrt{x_2}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "sqrt"
+      ],
+      "sha256": "c67950294506f6eed9273f936030203df33cf7ec6b369b00a9e37711f0b37fd4"
+    },
+    {
+      "id": "M029",
+      "category": "math",
+      "latex": "f(\\alpha)=\\sin^x\\alpha+\\cos^x\\alpha",
+      "original": "f(\\alpha)=\\sin^x\\alpha+\\cos^x\\alpha",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "trig"
+      ],
+      "sha256": "2175d53aa7ef53768de1068a27c6c0c1e13528c20fea9519afa44b14ed98f2a1"
+    },
+    {
+      "id": "M030",
+      "category": "math",
+      "latex": "A=\\{y|y=\\log_{2}x,x>1\\}",
+      "original": "A=\\{y|y=\\log_{2}x,x>1\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "log"
+      ],
+      "sha256": "91f6bbdb48b742118f284ef73bffd088321a2f63aadb775e6ebc5ba0abaf7301"
+    },
+    {
+      "id": "M031",
+      "category": "math",
+      "latex": "\\{x \\in \\mathbf{R} \\mid x^2+1=0\\}",
+      "original": "\\{x \\in \\mathbf{R} \\mid x^2+1=0\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "set"
+      ],
+      "sha256": "83798dd168d613999627541849c6739c094c4a3a96ea6b321dcb89565d31d6c6"
+    },
+    {
+      "id": "M032",
+      "category": "math",
+      "latex": "-1\\leqslant y\\leqslant 2",
+      "original": "-1\\leqslant y\\leqslant 2",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "inequality"
+      ],
+      "sha256": "7f25a257408e9b528c1198805a676565f89316801bd23679af0749c984a48eab"
+    },
+    {
+      "id": "M033",
+      "category": "math",
+      "latex": "\\alpha=n^\\circ",
+      "original": "\\alpha=n^\\circ",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "angle"
+      ],
+      "sha256": "8a4c8401b96927078d6718fa19eee7c0df1d3e131120aa1dd7a67783cfd568cb"
+    },
+    {
+      "id": "M034",
+      "category": "math",
+      "latex": "f(0)=\\pi^0=1",
+      "original": "f(0)=\\pi^0=1",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "greek"
+      ],
+      "sha256": "27d7733646606baa979386632395ffab4400f286068dfd473611b2d8e0ef9d1d"
+    },
+    {
+      "id": "M035",
+      "category": "math",
+      "latex": "f(-x)=(-x)^2=x^2=f(x)",
+      "original": "f(-x)=(-x)^2=x^2=f(x)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "function"
+      ],
+      "sha256": "b97ae20e089652795ee46b5df7c42743497bd90ad90f1638ee06535b31cccffb"
+    },
+    {
+      "id": "M036",
+      "category": "math",
+      "latex": "a^m a^n = a^{m+n}",
+      "original": "a^m a^n = a^{m+n}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "exponent"
+      ],
+      "sha256": "3b239e2931cc13a2c7b780b63b5a12a315aa3f108de728dfb9d51a5523cec6d9"
+    },
+    {
+      "id": "M037",
+      "category": "math",
+      "latex": "P_1(x,-y)",
+      "original": "P_1(x,-y)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "subscript"
+      ],
+      "sha256": "dd5e2f5385760fa3fcca9f45b46193b0917e6f19e3beff0ce37a7eda61ec690a"
+    },
+    {
+      "id": "M038",
+      "category": "math",
+      "latex": "B=\\{(x,y)|3x+y=0\\}",
+      "original": "B=\\{(x,y)|3x+y=0\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "equation"
+      ],
+      "sha256": "b9da97d544f09df0a580ebf949c70e66f4b8371b3bba5697d3a1a588bd4a10f7"
+    },
+    {
+      "id": "M039",
+      "category": "math",
+      "latex": "B \\supsetneqq A",
+      "original": "B \\supsetneqq A",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "other"
+      ],
+      "sha256": "980abebb573c3797c3d412d0993f34ef5a89ada8bd2c33048e2b89c76a8f2877"
+    },
+    {
+      "id": "M040",
+      "category": "math",
+      "latex": "\\sin^4\\theta+\\cos^4\\theta=\\frac{5}{9}",
+      "original": "\\sin^4\\theta+\\cos^4\\theta=\\frac{5}{9}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "frac"
+      ],
+      "sha256": "7ef2f06256eaeee8d098205b4fb0184fe7e4de3b794fcc93fa5c3bfcb6188134"
+    },
+    {
+      "id": "M041",
+      "category": "math",
+      "latex": "u=\\sqrt[3]{v^3}=v(v\\in\\mathbf{R})",
+      "original": "u=\\sqrt[3]{v^3}=v(v\\in\\mathbf{R})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "sqrt"
+      ],
+      "sha256": "5081fa14418b46d749ee7255fd2b40805efaf62f948b3dedb0727701654a100e"
+    },
+    {
+      "id": "M042",
+      "category": "math",
+      "latex": "\\cos 4\\alpha+4\\cos 2\\alpha+3=8\\cos^4\\alpha",
+      "original": "\\cos 4\\alpha+4\\cos 2\\alpha+3=8\\cos^4\\alpha",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "trig"
+      ],
+      "sha256": "16680e23d38ff51ff0fb9a54e6444cba98d02b2341e70f0b9fa4fea06c6ecaaf"
+    },
+    {
+      "id": "M043",
+      "category": "math",
+      "latex": "\\log_{0.3}m<\\log_{0.3}n",
+      "original": "\\log_{0.3}m<\\log_{0.3}n",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "log"
+      ],
+      "sha256": "792d76672c75ad6442a53acdd019961c92f1fc283c630de63d72d0cd564d639a"
+    },
+    {
+      "id": "M044",
+      "category": "math",
+      "latex": "\\forall x_1, x_2 \\in [0,+\\infty)",
+      "original": "\\forall x_1, x_2 \\in [0,+\\infty)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "set"
+      ],
+      "sha256": "4c6902075d693c453eb5979c0ada3d826e53d224364c3d37820ab3a98dfdd760"
+    },
+    {
+      "id": "M045",
+      "category": "math",
+      "latex": "A=\\{x|2\\leqslant x<4\\}",
+      "original": "A=\\{x|2\\leqslant x<4\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "inequality"
+      ],
+      "sha256": "ed9320ca4196ec37167ecc2938e4279a30936c52a6cdba7b9e292ebb6b4dee8d"
+    },
+    {
+      "id": "M046",
+      "category": "math",
+      "latex": "\\triangle ABC",
+      "original": "\\triangle ABC",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "angle"
+      ],
+      "sha256": "7b3a6bad0e6e9c62d3157ae1b100bf04ee1ee954aab05943b530cf900a74db45"
+    },
+    {
+      "id": "M047",
+      "category": "math",
+      "latex": "l=\\alpha R",
+      "original": "l=\\alpha R",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "greek"
+      ],
+      "sha256": "e3523768815cc03b7498cf48830a0b5b858f43984a9b032835cdd5e55ef14f5f"
+    },
+    {
+      "id": "M048",
+      "category": "math",
+      "latex": "f(x)=Q_0(1+r)^x",
+      "original": "f(x)=Q_0(1+r)^x",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "function"
+      ],
+      "sha256": "bd4d6e0ba09ab53cc1d23e7183252ca52bf9023a9f4fc4740f93243b43dc36bb"
+    },
+    {
+      "id": "M049",
+      "category": "math",
+      "latex": "s=v^2+9v-7\\ 110",
+      "original": "s=v^2+9v-7\\ 110",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "exponent"
+      ],
+      "sha256": "3fe4d1624fd6b07d5ae56662e155ec8803ffba9809e5fd7dac49401905c7924f"
+    },
+    {
+      "id": "M050",
+      "category": "math",
+      "latex": "OQ=r_1",
+      "original": "OQ=r_1",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "subscript"
+      ],
+      "sha256": "a5a009eac6d942c296aabea773cb266f4b2ac65daab31a0b4b9a3976eb0be2d7"
+    },
+    {
+      "id": "M051",
+      "category": "math",
+      "latex": "A=\\{1, 2, 3\\}",
+      "original": "A=\\{1, 2, 3\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "equation"
+      ],
+      "sha256": "5e292d06b34754c45aacf3233ddf378c3f9b9bb63c3446533b908ed53797a0a3"
+    },
+    {
+      "id": "M052",
+      "category": "math",
+      "latex": "t\\approx39.16.",
+      "original": "t\\approx39.16.",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "other"
+      ],
+      "sha256": "eb8260132f681e2ee1751eb1556feffa61b7dc9c716513ee4fe82f3f3489a268"
+    },
+    {
+      "id": "M053",
+      "category": "math",
+      "latex": "m=\\frac{n^2}{n}=n(n\\in\\{n\\mid n\\neq0\\})",
+      "original": "m=\\frac{n^2}{n}=n(n\\in\\{n\\mid n\\neq0\\})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "frac"
+      ],
+      "sha256": "96ad57df28ffee23095bbea97466b89beae19a637383f330223556badff9d060"
+    },
+    {
+      "id": "M054",
+      "category": "math",
+      "latex": "0.8^{-\\sqrt{2}}<0.8^{-\\sqrt{3}}",
+      "original": "0.8^{-\\sqrt{2}}<0.8^{-\\sqrt{3}}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "sqrt"
+      ],
+      "sha256": "c3e904a58ac3077a3291700a7978d98d091330bd211e64a103f6e38eba43ecde"
+    },
+    {
+      "id": "M055",
+      "category": "math",
+      "latex": "\\sin\\theta+\\cos\\theta=2\\sin\\alpha",
+      "original": "\\sin\\theta+\\cos\\theta=2\\sin\\alpha",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "trig"
+      ],
+      "sha256": "9a1bc10497d9a2570a13c4b21b4e45ec1a109d5ac321fb6008189597ac3ca320"
+    },
+    {
+      "id": "M056",
+      "category": "math",
+      "latex": "\\log_{a}5.1>\\log_{a}5.9",
+      "original": "\\log_{a}5.1>\\log_{a}5.9",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "log"
+      ],
+      "sha256": "85d969c01a6686dd334b4ae7ed67159703fd4c3e958cd6d1d50acb0215703e8e"
+    },
+    {
+      "id": "M057",
+      "category": "math",
+      "latex": "y=N(1+p)^x(x\\in\\mathbf{N})",
+      "original": "y=N(1+p)^x(x\\in\\mathbf{N})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "set"
+      ],
+      "sha256": "07ae18901504b0b059db616d0638d1e48ddf6af80f8bf466e3015145aaa125f6"
+    },
+    {
+      "id": "M058",
+      "category": "math",
+      "latex": "x^2-14x+45\\leqslant0",
+      "original": "x^2-14x+45\\leqslant0",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "inequality"
+      ],
+      "sha256": "e50286d6e05a31c032dfa69ce8734f9bc1702aaeb742be96b6b95cb515262635"
+    },
+    {
+      "id": "M059",
+      "category": "math",
+      "latex": "3\\ 900^\\circ",
+      "original": "3\\ 900^\\circ",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "angle"
+      ],
+      "sha256": "c8628b69efc481890f3b16e322f2b0ea0eaa7960f1597fb398b41b2a3c930ecc"
+    },
+    {
+      "id": "M060",
+      "category": "math",
+      "latex": "f(\\alpha)",
+      "original": "f(\\alpha)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "greek"
+      ],
+      "sha256": "ee1546285d9795961d69b23b0695f37ab587bdd9a988d6460f7e90adb4c8c303"
+    },
+    {
+      "id": "M061",
+      "category": "math",
+      "latex": "f(x)=3x^2-5x+2",
+      "original": "f(x)=3x^2-5x+2",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "function"
+      ],
+      "sha256": "903722eb8ff0ca85cf61053aff83c562069f7b4093202260be5ef591977bc9c2"
+    },
+    {
+      "id": "M062",
+      "category": "math",
+      "latex": "(a^k)^n=a^{kn}",
+      "original": "(a^k)^n=a^{kn}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "exponent"
+      ],
+      "sha256": "14f4c90fea4627c3b82a1101c73b8e743cfd5fef320a5893c59f28ba6a9b7794"
+    },
+    {
+      "id": "M063",
+      "category": "math",
+      "latex": "f(-1)=1=f(1)",
+      "original": "f(-1)=1=f(1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "equation"
+      ],
+      "sha256": "aaf5c7952770e62f850785df49dba167db01a28d0e84bf0756e89c86f6fff61e"
+    },
+    {
+      "id": "M064",
+      "category": "math",
+      "latex": "1\\ \\text{s}",
+      "original": "1\\ \\text{s}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "other"
+      ],
+      "sha256": "9b34577b58ea40572e5a3b81972c37ed8d0b577cffd4d63cc4b4b4ba9a5cd174"
+    },
+    {
+      "id": "M065",
+      "category": "math",
+      "latex": "y=\\log_{\\frac{1}{2}}^{\\frac{x}{5730}} x",
+      "original": "y=\\log_{\\frac{1}{2}}^{\\frac{x}{5730}} x",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "frac"
+      ],
+      "sha256": "78047959bae18c13bb717848232c4696dabfc02d01a96d7b57023b0c37bb06f3"
+    },
+    {
+      "id": "M066",
+      "category": "math",
+      "latex": "\\tan 70^\\circ\\cos 10^\\circ(\\sqrt{3}\\tan 20^\\circ-1)",
+      "original": "\\tan 70^\\circ\\cos 10^\\circ(\\sqrt{3}\\tan 20^\\circ-1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "sqrt"
+      ],
+      "sha256": "26da92c38b967e836c0166f2cc6f372b4f0bd535b19778873b2ad8c1a26b4a13"
+    },
+    {
+      "id": "M067",
+      "category": "math",
+      "latex": "[\\cos(\\alpha-\\beta)-1]^2+\\sin^2(\\alpha-\\beta)",
+      "original": "[\\cos(\\alpha-\\beta)-1]^2+\\sin^2(\\alpha-\\beta)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "trig"
+      ],
+      "sha256": "e403c32c0eb7758f422ed3674396e72e6bc392ad912fbdb8ae930c203adda4aa"
+    },
+    {
+      "id": "M068",
+      "category": "math",
+      "latex": "f(x)=\\log_7x+1-0.25x",
+      "original": "f(x)=\\log_7x+1-0.25x",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "log"
+      ],
+      "sha256": "6e69e6b791fdd3bc6e177a88af392436dd8ba3e22e7151e40601fa88f4cb0b5e"
+    },
+    {
+      "id": "M069",
+      "category": "math",
+      "latex": "x(x\\in\\{1, 2, 3, 4, 5\\})",
+      "original": "x(x\\in\\{1, 2, 3, 4, 5\\})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "set"
+      ],
+      "sha256": "f8a24d6d3132e62f7601dba37023b598d11c92c498d704a9225af4e691427666"
+    },
+    {
+      "id": "M070",
+      "category": "math",
+      "latex": "14-4x^2\\geqslant x",
+      "original": "14-4x^2\\geqslant x",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "inequality"
+      ],
+      "sha256": "8e5c0c9d35fd5b4b09934e46ae0f23c9bf82d6d8e0ee2fe97f1a2d022b934fc7"
+    },
+    {
+      "id": "M071",
+      "category": "math",
+      "latex": "-210^\\circ",
+      "original": "-210^\\circ",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "angle"
+      ],
+      "sha256": "af53f1358ccbd4c80c5f27f271bbb746318ef7d5dad3df2f8945093b47b96071"
+    },
+    {
+      "id": "M072",
+      "category": "math",
+      "latex": "\\theta_1",
+      "original": "\\theta_1",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "greek"
+      ],
+      "sha256": "9f146cf9b0e1580ea528a45cee21c255ed06ee733f693b5fd7ff47a3b6db57f7"
+    },
+    {
+      "id": "M073",
+      "category": "math",
+      "latex": "f(x)=x^3-3x^2",
+      "original": "f(x)=x^3-3x^2",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "function"
+      ],
+      "sha256": "3fa1b4d852c9404f305b8c0ce1fd8b7c094acb07fc0650e32566645a9cf46bcb"
+    },
+    {
+      "id": "M074",
+      "category": "math",
+      "latex": "1.002^{x_0}=5",
+      "original": "1.002^{x_0}=5",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "exponent"
+      ],
+      "sha256": "124bb6aef64c6635c2d3340481ca3099b574881b7deacaa6954bcc34abb0754d"
+    },
+    {
+      "id": "M075",
+      "category": "math",
+      "latex": "3xy=4\\ 800,",
+      "original": "3xy=4\\ 800,",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "equation"
+      ],
+      "sha256": "f715db6b1da9d82991b580f40da518595f2be1f6599f4f3b1be8137917131bd2"
+    },
+    {
+      "id": "M076",
+      "category": "math",
+      "latex": "\\mathbf{N}",
+      "original": "\\mathbf{N}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "other"
+      ],
+      "sha256": "a0d4bee7a75353d8073eb2525bf414cf0be676b53e03adfd4d64144db22de859"
+    },
+    {
+      "id": "M077",
+      "category": "math",
+      "latex": "L_I=10\\lg\\left(\\frac{I}{10^{-12}}\\right)",
+      "original": "L_I=10\\lg\\left(\\frac{I}{10^{-12}}\\right)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "frac"
+      ],
+      "sha256": "26f7f7d8565ecb649ad6335c1630bbf00884d7a9674bb478ffa16499c9899d8a"
+    },
+    {
+      "id": "M078",
+      "category": "math",
+      "latex": "y=\\sqrt{\\log_{0.5}(4x-3)}",
+      "original": "y=\\sqrt{\\log_{0.5}(4x-3)}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "sqrt"
+      ],
+      "sha256": "78c1247c9eab7ba10c733c6d0f613d54839525d6dc075c2450afcee76b90814c"
+    },
+    {
+      "id": "M079",
+      "category": "math",
+      "latex": "\\tan 125^\\circ \\sin 273^\\circ",
+      "original": "\\tan 125^\\circ \\sin 273^\\circ",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "trig"
+      ],
+      "sha256": "30daafe2de76d2e5230f56b671097f89db6894b314f7b57add6473a51adfc699"
+    },
+    {
+      "id": "M080",
+      "category": "math",
+      "latex": "\\log_{a}0.3(a>1)",
+      "original": "\\log_{a}0.3(a>1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "log"
+      ],
+      "sha256": "d11030277d9e9ac22d507f3b5fefcbbd0fbffd7486737b981d1d9c2c582fa2a1"
+    },
+    {
+      "id": "C001",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{H2O}",
+      "original": "\\ce{H2O}",
+      "source_file": "backend/src/ai/providers.js",
+      "source_kind": "code_prompt_example",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "ce",
+        "equation",
+        "formula"
+      ],
+      "sha256": "0d44b60f809cd4d508dc8095199677e7b55a0f82efba56ebed1c0e20314724e2"
+    },
+    {
+      "id": "C002",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{2H2 + O2 -> 2H2O}",
+      "original": "\\ce{2H2 + O2 -> 2H2O}",
+      "source_file": "backend/src/ai/providers.js",
+      "source_kind": "code_prompt_example",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "ce",
+        "equation",
+        "charge"
+      ],
+      "sha256": "386a5586f2cfbc02a494be0dbc2626eb21cc8b92ce6382c32c81c62bb3742225"
+    },
+    {
+      "id": "C003",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{Zn + 2H+ -> Zn^2+ + H2 \\uparrow}",
+      "original": "\\ce{Zn + 2H+ -> Zn^2+ + H2 \\uparrow}",
+      "source_file": "backend/test/chem-arrow.test.js",
+      "source_kind": "test_expected_output",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "ce",
+        "equation",
+        "charge"
+      ],
+      "sha256": "aff2dbb8236bbc7c14c35dd8a407224aacc9ab6bfe233c3e1524f00d3f1af9c5"
+    },
+    {
+      "id": "C004",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{Zn + 2H+ -> Zn^2+ + H2 \\downarrow}",
+      "original": "\\ce{Zn + 2H+ -> Zn^2+ + H2 \\downarrow}",
+      "source_file": "backend/test/chem-arrow.test.js",
+      "source_kind": "test_input_wrong_arrow_case",
+      "normalization": "none",
+      "core": true,
+      "features": [
+        "ce",
+        "equation",
+        "charge"
+      ],
+      "sha256": "220637efd7fc0e8f1012a79e4a0db94ba342240bac56054bd4ce37c11e6d27c7"
+    },
+    {
+      "id": "C005",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{H2+I2<=>2HI}",
+      "original": "H₂+I₂⇌2HI",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "87f877626842002b157b5a7137fd602249faa7740749908b592f84c10be408a9"
+    },
+    {
+      "id": "C006",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{2NO2<=>N2O4}",
+      "original": "2NO₂⇌N₂O₄",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "49d7eec83946e4f54ff0b8f56294b004e0030269a6b07e73ae70f420626fe4e8"
+    },
+    {
+      "id": "C007",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{I2+I^-<=>I3^-}",
+      "original": "I₂+I⁻⇌I₃⁻",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "18cd76bcf995732a6ee039910faf3ba598dfed6d9514bd337192831873ea5a90"
+    },
+    {
+      "id": "C008",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{N2+3H2<=>2NH3}",
+      "original": "N₂+3H₂⇌2NH₃",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "a1f68930ce7878b4e214e6fab7b324da06951dce7b986a774b8f2f483b2182a1"
+    },
+    {
+      "id": "C009",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH4 -> CH3Cl}",
+      "original": "CH₄ → CH₃Cl",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "43fdbfb4520fe824ce41bf04929aea29298f09ebc6b89017e7cf48ad8349ca64"
+    },
+    {
+      "id": "C010",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{A + Br2 -> B}",
+      "original": "A + Br₂ → B",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "b1dde3f893f5427f19f3d20a2bce9d843b271aa8c30ea4c7f42d6b8cbbb14ef3"
+    },
+    {
+      "id": "C011",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{B + H2O -> C}",
+      "original": "B + H₂O → C",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "068d163d96916a27a21a4c56f49adf4249ceed01a96cae20967c0af2ecbb495d"
+    },
+    {
+      "id": "C012",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C -> D + H2O}",
+      "original": "C → D + H₂O",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "ae0d332b33e90f8e9ada8ea6a5968a285242800b1afd3cf8c41da1b63cd14fd4"
+    },
+    {
+      "id": "C013",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{N2 + 3H2 <=> 2NH3}",
+      "original": "N₂ + 3H₂ ⇌ 2NH₃",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "e779ba2844021d94ceb42996d75ac0842eb4cc3a6961b67fbb68628bf9545796"
+    },
+    {
+      "id": "C014",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{A + Br2/CCl4 -> B}",
+      "original": "A + Br₂/CCl₄ → B",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "41a20d4f34e312616492d3427fcc34466d5c854715e711eaefc948e0ef0060f2"
+    },
+    {
+      "id": "C015",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{A + KMnO4/H^+ -> C}",
+      "original": "A + KMnO₄/H⁺ → C",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "c21223cc4629df172421d4810e4131a22fd9d4f916bf943298b7999d6569bd77"
+    },
+    {
+      "id": "C016",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{A + NaOH -> C + D}",
+      "original": "A + NaOH → C + D",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "10b874bdeb1a66a2a1ddc94685b46aea497f919d48473480a648cdd7705af633"
+    },
+    {
+      "id": "C017",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{B + NaOH -> D + G}",
+      "original": "B + NaOH → D + G",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "0271a61be14ca885c4fbb5c11b44193924bbe79b761298696e99ee3468ec51eb"
+    },
+    {
+      "id": "C018",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{2NO2(g) <=> N2O4(g)}",
+      "original": "2NO₂(g) ⇌ N₂O₄(g)",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "c95d000e03a1d61ad9fe63246f2b4c4987309cd981637d3cf92650963f840304"
+    },
+    {
+      "id": "C019",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C(s)+O2(g)->CO2(g)}",
+      "original": "ΔH₁：C(s)+O₂(g)→CO₂(g)",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "155366a434d0c8c3e43ecaa653324f2b295eb067de5305def4d411858942e06d"
+    },
+    {
+      "id": "C020",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{H2O + H2O <=> H3O^+ + OH^-}",
+      "original": "H₂O + H₂O ⇌ H₃O⁺ + OH⁻",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "ef1439aaa4623379d249637ad2cfb74147c2166e795240ab9fed455888a223ed"
+    },
+    {
+      "id": "C021",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CO(g)+1/2O2(g)->CO2(g)}",
+      "original": "ΔH₂：CO(g)+½O₂(g)→CO₂(g)",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "aa12e42db7bc9bd571084a32e71da17f9bca90bf541a6c0057e60bc5cf879044"
+    },
+    {
+      "id": "C022",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{n CF2=CF2 -> [CF2-CF2]_n}",
+      "original": "n CF₂=CF₂ → [CF₂-CF₂]_n",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "d66acba5387c60b1299d2dcb6922c41426bb2a50a7665379b4e61e06fbf8fbf0"
+    },
+    {
+      "id": "C023",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{N2(g) + 3H2(g) <=> 2NH3(g)}",
+      "original": "N₂(g) + 3H₂(g) ⇌ 2NH₃(g)",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "86f7fd58c3a4904684c90fb9a24909c639c976ba90325939318afa5930cc6bd9"
+    },
+    {
+      "id": "C024",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C(s)+O2(g)->CO(g)+1/2O2(g)}",
+      "original": "ΔH₃：C(s)+O₂(g)→CO(g)+½O₂(g)",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_relations",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "0212d26073ddc2b4325b72a1bba38da43b92f16f6e047f3176ffc9ef89a4ac2b"
+    },
+    {
+      "id": "C025",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{Cr2O7^2- + H2O <=> 2CrO4^2- + 2H^+}",
+      "original": "Cr₂O₇²⁻ + H₂O ⇌ 2CrO₄²⁻ + 2H⁺",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "a780a2ba8e772071b17f71427d4cd5e85a0de931d2fc529fac44b336f771c11f"
+    },
+    {
+      "id": "C026",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CO2(g) + H2(g) <=> CO(g) + H2O(g)}",
+      "original": "CO₂(g) + H₂(g) ⇌ CO(g) + H₂O(g)",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "abcb84f502cd9aa3fe283ad2229e4623c5c4f0ce77816d9fd0edb73443ff2229"
+    },
+    {
+      "id": "C027",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{nCH2=CH-CH=CH2 -> [CH2-CH=CH-CH2]_n}",
+      "original": "nCH₂=CH—CH=CH₂ → [CH₂—CH=CH—CH₂]ₙ",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "aa6638da2c67e28d53929073f1453d56f876405d773844b636f668f770fce025"
+    },
+    {
+      "id": "C028",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C12H22O11 + H2O -> C6H12O6 + C6H12O6}",
+      "original": "C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "2cb7407f5f75f277d341e5e4ad0bc92e5ed0db3d72fc1f099a513f40859c99d8"
+    },
+    {
+      "id": "C029",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{[Cu(H2O)4]^2+ + 4Cl^- <=> [CuCl4]^2- + 4H2O}",
+      "original": "[Cu(H₂O)₄]²⁺ + 4Cl⁻ ⇌ [CuCl₄]²⁻ + 4H₂O",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "28458a0e21fb09f08326dbd3be87a4cbc4885287bc294c608718570ea6630a36"
+    },
+    {
+      "id": "C030",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{nHOOCC6H4COOH + nH2N-C6H4-NH2 -> H-[NH-C6H4-NH-CO-C6H4-CO]_n-OH + (2n-1)H2O}",
+      "original": "nHOOCC₆H₄COOH + nH₂N-C₆H₄-NH₂ → H-[NH-C₆H₄-NH-CO-C₆H₄-CO]ₙ-OH + (2n-1)H₂O",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "equation"
+      ],
+      "sha256": "dbee843c92dcf8fc14be43183cba4074095c8276bb8432cbf16871d5196dd6f1"
+    },
+    {
+      "id": "C031",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{890.3 kJ/mol}",
+      "original": "890.3 kJ/mol",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "85750531705367520e3c88bc9f03246c6412b953418048d12e37145a25073a8d"
+    },
+    {
+      "id": "C032",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{1 mol/L}",
+      "original": "1 mol/L",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "f8426756a3fdbc27fc279cd14517f6736c5baa674c22c1a547d83a0c0c8256e9"
+    },
+    {
+      "id": "C033",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{250mL}",
+      "original": "250mL",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "ed46b40d50101fc9fced65add6ea2fbeeb6c90f2681a066f3a57b82a30eaca6b"
+    },
+    {
+      "id": "C034",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{101 kPa}",
+      "original": "101 kPa",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "644528a3c46647648a7fec1134de1c7430a4ba03fd5571aff13d5fce4495b8d4"
+    },
+    {
+      "id": "C035",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{436 kJ/mol}",
+      "original": "436 kJ/mol",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "8e430304e8d5cd8c0380cbc341c8675164dc9a89bcc161c8ab47a1bd900e231c"
+    },
+    {
+      "id": "C036",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{243 kJ/mol}",
+      "original": "243 kJ/mol",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "c291a060c958e3d90be6550e7a906a4d713f2dc97411f9f73e54d8a780f21bfe"
+    },
+    {
+      "id": "C037",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{431 kJ/mol}",
+      "original": "431 kJ/mol",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "43e9acb90d64e53cbd7d9214f5e55121eba4d01d8fc027f0c64ce39ae828c2d9"
+    },
+    {
+      "id": "C038",
+      "category": "chem_ce_pu",
+      "latex": "\\pu{56.9 kJ/mol}",
+      "original": "56.9 kJ/mol",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_pu_wrap",
+      "core": false,
+      "features": [
+        "pu",
+        "quantity"
+      ],
+      "sha256": "53cf52ff57bdc8d7151ce9b075f3950a3c8eb1bd20f24c72f95af41cef80bd21"
+    },
+    {
+      "id": "C039",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{[Cu(H2O)4]^2+}",
+      "original": "[Cu(H₂O)₄]²⁺",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "ef6ef47226dfe2901bb00472cb84ae45d23e8b42a5a35b52cefce3c46fea6a82"
+    },
+    {
+      "id": "C040",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{[Cu(NH3)4]^2+}",
+      "original": "[Cu(NH₃)₄]²⁺",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "3ae3081c86cacae571649515d3342ddc8589ba90c6fca1e1493c480329d92b4c"
+    },
+    {
+      "id": "C041",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{[Fe(CN)6]^3-}",
+      "original": "[Fe(CN)₆]³⁻",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "e44c260c850dd1abaab320cecfeff5a6c73d1dc75b5ad01cf32dcba3e19ad5c3"
+    },
+    {
+      "id": "C042",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH3CH2OH^+}",
+      "original": "CH₃CH₂OH⁺",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "d173a39c767112ef2b8b4fd22034044e49be78e823152d0dc349c2268426d313"
+    },
+    {
+      "id": "C043",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C6H5CH2^+}",
+      "original": "C₆H₅CH₂⁺",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "cad5e816537b54a8daef03b7e6038d2577f87af433d6d094d0dc86a0e93d84a1"
+    },
+    {
+      "id": "C044",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C6H5CH3^+}",
+      "original": "C₆H₅CH₃⁺",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": true,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "cd3439252d50cc70ec6fcb7b59896f381fa1dfe4a8541d2c1321a3b170e082b0"
+    },
+    {
+      "id": "C045",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C6H5-CH=CH-CHO}",
+      "original": "C₆H₅—CH=CH—CHO",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "15752ebdc5f5721c5d52e8426e548f1be2a6bf8eddb74994fa5fddc176badf80"
+    },
+    {
+      "id": "C046",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=CHCH2CH2CH3}",
+      "original": "CH₂=CHCH₂CH₂CH₃",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "c1e8bb3b183b1868ff23a150d0ed805065d0689d23527f3f216b22c4e6943d86"
+    },
+    {
+      "id": "C047",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=CH-CH=CH2}",
+      "original": "CH₂=CH—CH=CH₂",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "cb3475ac11fdc6bdc8d5e18dbedb664d8ad4e0e8a35e543c892ad55e3e9d983c"
+    },
+    {
+      "id": "C048",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=CHCH2CH3}",
+      "original": "CH₂=CHCH₂CH₃",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "3d81db165434acc3326297905e6582606046c4777b931b2b219e81f315ad2345"
+    },
+    {
+      "id": "C049",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH3COOCH=CH2}",
+      "original": "CH₃COOCH=CH₂",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "6e71769cf820dc8a3416b14e38b629a2b830d905fe46a6bc53d194d20bf4d65f"
+    },
+    {
+      "id": "C050",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=C(CH3)2}",
+      "original": "CH₂=C(CH₃)₂",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "c49e9a5cccf991b49cc73ae544ebb1221272e97b4dc294085e0f4ba15b92162c"
+    },
+    {
+      "id": "C051",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C(=O)OC2H5}",
+      "original": "C(=O)OC₂H₅",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "1ec805dd49732582030bd35df55e005550c064812a96d3e7cb5f53cd1204f66d"
+    },
+    {
+      "id": "C052",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=CH-CH3}",
+      "original": "CH₂=CH—CH₃",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "fa2b33551192361808be16646925471622f9982528c469f740829f24a34cb135"
+    },
+    {
+      "id": "C053",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=CHCH3}",
+      "original": "CH₂=CHCH₃",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "c6acd8ce4925a72eee02c536f1ff15ef0af3893b7c2cd4ac4faac0e4e485cec1"
+    },
+    {
+      "id": "C054",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=CH-CN}",
+      "original": "CH₂=CH—CN",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "9287e48969d7b5c37eed002c78e359a2c2164eb504bcc137ac63e86649273e3d"
+    },
+    {
+      "id": "C055",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C(=O)N-CH-COOH + H2O}",
+      "original": "C(=O)N-CH-COOH + H₂O",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "c7b898784a365ac652839486457f7714cf3a5be42276bd329f057137adb625bf"
+    },
+    {
+      "id": "C056",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{C(=O)OH}",
+      "original": "C(=O)OH",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "9a2fde2fda9e594c321e322be63a6f4f400d578809ed74c23aa525d1265b338e"
+    },
+    {
+      "id": "C057",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH2=CH2}",
+      "original": "CH₂=CH₂",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "3a677ed80e1f26e6b9650204874f92d0d62899df1cc8c665a48425d913a1e609"
+    },
+    {
+      "id": "C058",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{H-C#C-H}",
+      "original": "H—C≡C—H",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "f7819f075d3ee5819c2352f6b8a2b608b5e86acb3b4954cc3b55722d1296c937"
+    },
+    {
+      "id": "C059",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{CH#CH}",
+      "original": "CH≡CH",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "0f28d5f3db791aa6a4cf1598fea627d0d1a104714e0a78a995eced030344d562"
+    },
+    {
+      "id": "C060",
+      "category": "chem_ce_pu",
+      "latex": "\\ce{H2(g) + Cl2(g) = 2HCl(g)}",
+      "original": "H₂(g) + Cl₂(g) = 2HCl(g)",
+      "source_file": "textbook-screening/elective-20261208/descriptions-huaxue-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_formulas",
+      "normalization": "plain_chem_to_ce_wrap",
+      "core": false,
+      "features": [
+        "ce",
+        "formula"
+      ],
+      "sha256": "5a4bca8f4306434aafc39e704236b6aec178808f787278e80983480174631acc"
+    },
+    {
+      "id": "P001",
+      "category": "physics_unit_vect",
+      "latex": "\\vect{v}",
+      "original": "\\vec{v}",
+      "source_file": "backend/src/ai/providers.js",
+      "source_kind": "code_prompt_example",
+      "normalization": "vec_or_overrightarrow_to_vect_macro",
+      "core": true,
+      "features": [
+        "vect"
+      ],
+      "sha256": "2cf625f86c7cac27bb05fb034d33c9d853883260cee67ca405892f7ddc80d0c7"
+    },
+    {
+      "id": "P002",
+      "category": "physics_unit_vect",
+      "latex": "\\vect{F}",
+      "original": "\\vec{F}",
+      "source_file": "backend/src/ai/providers.js",
+      "source_kind": "code_prompt_example",
+      "normalization": "vec_or_overrightarrow_to_vect_macro",
+      "core": true,
+      "features": [
+        "vect"
+      ],
+      "sha256": "7508e512b7458adfb9ddbda47deae91523fafbf3e79fc55bccda064069a7329f"
+    },
+    {
+      "id": "P003",
+      "category": "physics_unit_vect",
+      "latex": "\\vect{OA}",
+      "original": "\\overrightarrow{OA}",
+      "source_file": "backend/test/qa-round6.test.js",
+      "source_kind": "test",
+      "normalization": "vec_or_overrightarrow_to_vect_macro",
+      "core": true,
+      "features": [
+        "vect"
+      ],
+      "sha256": "d44630e3a7ed0d05b72437f54ba186d90f0bc2ca805a0449e2433d896f1e88df"
+    },
+    {
+      "id": "P004",
+      "category": "physics_unit_vect",
+      "latex": "\\vect{CB} = B - C = \\left(\\frac{r}{2} - \\left(-\\frac{r}{2}\\right), \\frac{\\sqrt{3}r}{2} - \\frac{\\sqrt{3}r}{2}\\right) = (r, 0)",
+      "original": "\\overrightarrow{CB} = B - C = \\left(\\frac{r}{2} - \\left(-\\frac{r}{2}\\right), \\frac{\\sqrt{3}r}{2} - \\frac{\\sqrt{3}r}{2}\\right) = (r, 0)",
+      "source_file": "frontend/scripts/check-inline-math.mjs",
+      "source_kind": "test",
+      "normalization": "vec_or_overrightarrow_to_vect_macro",
+      "core": true,
+      "features": [
+        "vect"
+      ],
+      "sha256": "b7b17ff83a8a65a9f7647fc2cbaad5fbdf1396f6d8efaa30bf08c2f9d03d4ade"
+    },
+    {
+      "id": "P005",
+      "category": "physics_unit_vect",
+      "latex": "\\vect{OA} = \\vect{CB}",
+      "original": "\\overrightarrow{OA} = \\overrightarrow{CB}",
+      "source_file": "frontend/scripts/check-inline-math.mjs",
+      "source_kind": "test",
+      "normalization": "vec_or_overrightarrow_to_vect_macro",
+      "core": true,
+      "features": [
+        "vect"
+      ],
+      "sha256": "567adc53f65983a09643caf911f6e87d1db40fbdbd042b471bced50d57e94c1c"
+    },
+    {
+      "id": "P006",
+      "category": "physics_unit_vect",
+      "latex": "\\vect{CB}",
+      "original": "\\overrightarrow{CB}",
+      "source_file": "backend/test/fixtures/round5-followup-guardrail.json",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "vec_or_overrightarrow_to_vect_macro",
+      "core": true,
+      "features": [
+        "vect"
+      ],
+      "sha256": "a27b5eab144c855f4360898c46a4ed28f6600d152ea627ccf0f945560ea66838"
+    },
+    {
+      "id": "P007",
+      "category": "physics_unit_vect",
+      "latex": "\\vect{OA} = A - O = \\left(r, 0\\right) - \\left(0, 0\\right) = \\left(r, 0\\right)",
+      "original": "\\overrightarrow{OA} = A - O = \\left(r, 0\\right) - \\left(0, 0\\right) = \\left(r, 0\\right)",
+      "source_file": "backend/test/fixtures/round5-followup-guardrail.json",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "vec_or_overrightarrow_to_vect_macro",
+      "core": true,
+      "features": [
+        "vect"
+      ],
+      "sha256": "5bc58dfc0ce9482e204139f054cdf75ccfeafa7a03f185f3c7f12373e3bfad28"
+    },
+    {
+      "id": "P008",
+      "category": "physics_unit_vect",
+      "latex": "v_0=12\\ \\unit{m/s}",
+      "original": "v_0=12\\ \\mathrm{m/s}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "d3ba4af44d7f505dcd02078ea3064d349024ce4f77de73ee58a1285d26a4c401"
+    },
+    {
+      "id": "P009",
+      "category": "physics_unit_vect",
+      "latex": "\\unit{cm}",
+      "original": "\\mathrm{cm}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "f6b5a2c2b227fb28fbd74a49d59e11a2b09f6c0ad2e889141d326f2c60448a0c"
+    },
+    {
+      "id": "P010",
+      "category": "physics_unit_vect",
+      "latex": "\\unit{m^2}",
+      "original": "\\mathrm{m^2}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "711fdea2adb5de937b5d3c51f61bd231e2b25e2f48326fda5594724bac6dc205"
+    },
+    {
+      "id": "P011",
+      "category": "physics_unit_vect",
+      "latex": "3\\ \\unit{m}",
+      "original": "3\\ \\mathrm{m}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "bc49ee9591d24ed8f96bf6537c08aa86fff2c4598f3778d27a37150a224cc00e"
+    },
+    {
+      "id": "P012",
+      "category": "physics_unit_vect",
+      "latex": "\\unit{cm^3/s}",
+      "original": "\\mathrm{cm^3/s}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "01a65e61bfd5137d3a354cdb6df3669b0bb123f0f3a977bfa31198770746775a"
+    },
+    {
+      "id": "P013",
+      "category": "physics_unit_vect",
+      "latex": "1\\ \\unit{km/h}",
+      "original": "1\\ \\mathrm{km/h}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "b1a53e83d17f3512ffbe798bbb450fe17ce8ed5ca0553f77cfa658d8af640d5d"
+    },
+    {
+      "id": "P014",
+      "category": "physics_unit_vect",
+      "latex": "0.01\\ \\unit{s}",
+      "original": "0.01\\ \\mathrm{s}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "cb754736e28c33d01afbb3d42e81d932a991d5f0b695078047452ffc099b7dc2"
+    },
+    {
+      "id": "P015",
+      "category": "physics_unit_vect",
+      "latex": "50\\ \\unit{cm^2}",
+      "original": "50\\ \\mathrm{cm^2}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "mathrm_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit"
+      ],
+      "sha256": "1834698eec5bd5454e6f5fc4ea15e3e45f88fa880b0981b784a52e51195c606a"
+    },
+    {
+      "id": "P016",
+      "category": "physics_unit_vect",
+      "latex": "0.628\\,\\unit{m/s}",
+      "original": "0.628 m/s",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "4def5ef80086cda784fecf83a2dd49b355402ada004336dc807e34c85b61db1f"
+    },
+    {
+      "id": "P017",
+      "category": "physics_unit_vect",
+      "latex": "0.519\\,\\unit{kg}",
+      "original": "0.519 kg",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "09cedf9bba337d96a5cfe80b92927305fd56537af5fe82c4c26e9e8508d9d007"
+    },
+    {
+      "id": "P018",
+      "category": "physics_unit_vect",
+      "latex": "2\\,\\unit{N}",
+      "original": "2N",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "80fffccd8489b978ec78a27ab119bad66d97bf95146e049790ec9c5484ee2aa1"
+    },
+    {
+      "id": "P019",
+      "category": "physics_unit_vect",
+      "latex": "1\\,\\unit{J}",
+      "original": "1 J",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "3b357815ff2b7a6e06363f1b9de9943cf08492a92448ef5a891d783b44e8a6a3"
+    },
+    {
+      "id": "P020",
+      "category": "physics_unit_vect",
+      "latex": "460\\,\\unit{W}",
+      "original": "460 W",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "110e81c8e94388cc4333b5177da07415499a5e3f6735cea0ff302e3b58de5f7b"
+    },
+    {
+      "id": "P021",
+      "category": "physics_unit_vect",
+      "latex": "311\\,\\unit{V}",
+      "original": "311V",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "99330b8c53dbdc0f74d262be0e5ebd103309fd4f9c71369be9fe0f8e21c8f381"
+    },
+    {
+      "id": "P022",
+      "category": "physics_unit_vect",
+      "latex": "1\\,\\unit{A}",
+      "original": "1A",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "6efd08344863b51ff45fa894a149ea3a0cfe39e6ada243582c4562ce723e0033"
+    },
+    {
+      "id": "P023",
+      "category": "physics_unit_vect",
+      "latex": "330\\,\\unit{\\Omega}",
+      "original": "330 Ω",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-2.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "3e78f6a6c002868a6d19e338afb436e3c5745e2eed4508824b4ea723fd4d9a74"
+    },
+    {
+      "id": "P024",
+      "category": "physics_unit_vect",
+      "latex": "0.8\\,\\unit{Hz}",
+      "original": "0.8Hz",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "0a7c2a7fb7a0c4d597c0c9e408a8f7d6253fdc6b4d150a6c48921a147a6471a2"
+    },
+    {
+      "id": "P025",
+      "category": "physics_unit_vect",
+      "latex": "589.3\\,\\unit{nm}",
+      "original": "589.3 nm",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "b0d0d89e222b931fc7f46c98fbcd38285870cdbc552214b4c2a0d2325d34df3d"
+    },
+    {
+      "id": "P026",
+      "category": "physics_unit_vect",
+      "latex": "0.36\\,\\unit{mm}",
+      "original": "0.36 mm",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "d073fec7554444f42f11cd9f343cf060621dee8b6c5fdaf3801e8eb3608fb955"
+    },
+    {
+      "id": "P027",
+      "category": "physics_unit_vect",
+      "latex": "11.40\\,\\unit{cm}",
+      "original": "11.40 cm",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-1.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "01fa6a3b6a90a1cc2c73df04952f4914335446eeff42837fc789d3222f09c345"
+    },
+    {
+      "id": "P028",
+      "category": "physics_unit_vect",
+      "latex": "300\\,\\unit{K}",
+      "original": "300K",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "27806d52c5a214191953ec883ddff1a3571f977a2775883a582e8a824a68a5dd"
+    },
+    {
+      "id": "P029",
+      "category": "physics_unit_vect",
+      "latex": "5\\,\\unit{Pa}",
+      "original": "5 Pa",
+      "source_file": "textbook-screening/elective-20261208/descriptions-wuli-xuanxiu-3.json",
+      "source_kind": "textbook_image_description_text",
+      "normalization": "plain_quantity_to_unit_macro",
+      "core": false,
+      "features": [
+        "unit",
+        "quantity"
+      ],
+      "sha256": "8a11e4c85cea1a7804d3fa0a859dd08feba8208ad18445a7790bb1d1ca340e8e"
+    },
+    {
+      "id": "P030",
+      "category": "physics_unit_vect",
+      "latex": "5\\,\\unit{m\\,s^{-1}}",
+      "original": "5\\,\\mathrm{m\\,s^{-1}}",
+      "source_file": "backend/src/ai/providers.js",
+      "source_kind": "code_prompt_example",
+      "normalization": "mathrm_to_unit_macro",
+      "core": true,
+      "features": [
+        "unit"
+      ],
+      "sha256": "39336e1ec82bdb672c092f2e370471b42b9d4f45c07d621be606179a03fd2667"
+    },
+    {
+      "id": "X001",
+      "category": "matrix_chinese_long",
+      "latex": "\\begin{aligned} \\overrightarrow{OA} &= (r, 0) \\\\ \\overrightarrow{CB} &= (r, 0) \\end{aligned}",
+      "original": "\\begin{aligned} \\overrightarrow{OA} &= (r, 0) \\\\ \\overrightarrow{CB} &= (r, 0) \\end{aligned}",
+      "source_file": "frontend/scripts/check-inline-math.mjs",
+      "source_kind": "test",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "environment",
+        "aligned"
+      ],
+      "sha256": "abbf4cf2f7666abda662c7ca74544aea52bd9073ce38dc00e32e1c6654a18679"
+    },
+    {
+      "id": "X002",
+      "category": "matrix_chinese_long",
+      "latex": "f(x)=\\begin{cases}x(x+4),&x\\geqslant0,\\\\x(x-4),&x<0.\\end{cases}",
+      "original": "f(x)=\\begin{cases}x(x+4),&x\\geqslant0,\\\\x(x-4),&x<0.\\end{cases}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "environment"
+      ],
+      "sha256": "cbefae519112f6d99913c26e1be80663359edb06f05181490c50bc3e29ed47c3"
+    },
+    {
+      "id": "X003",
+      "category": "matrix_chinese_long",
+      "latex": "a(a>0，且 a\\neq1)",
+      "original": "a(a>0，且 a\\neq1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "b03b0bad5ad909938261df0aae013d29d434ef72c8f815290b1c26eaeb4fa1b8"
+    },
+    {
+      "id": "X004",
+      "category": "matrix_chinese_long",
+      "latex": "4a^{\\frac{2}{3}}b^{-\\frac{1}{3}}\\div\\left(-\\frac{2}{3}a^{-\\frac{1}{3}}b^{-\\frac{1}{3}}\\right)",
+      "original": "4a^{\\frac{2}{3}}b^{-\\frac{1}{3}}\\div\\left(-\\frac{2}{3}a^{-\\frac{1}{3}}b^{-\\frac{1}{3}}\\right)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "3641264a3b7d1ff97061dc101558b0169653f2e066fe2dbd55e435bc3f1bb3e7"
+    },
+    {
+      "id": "X005",
+      "category": "matrix_chinese_long",
+      "latex": "\\begin{cases}\n\\sin \\theta<0, & ① \\\\\n\\tan \\theta>0. & ②\n\\end{cases}",
+      "original": "\\begin{cases}\n\\sin \\theta<0, & ① \\\\\n\\tan \\theta>0. & ②\n\\end{cases}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "environment"
+      ],
+      "sha256": "6a9ba1945773a145cd31820259ed532132ab0992f0dcee3cc5bdcd5f4bf49128"
+    },
+    {
+      "id": "X006",
+      "category": "matrix_chinese_long",
+      "latex": "A=\\{x \\mid x是长方形\\}",
+      "original": "A=\\{x \\mid x是长方形\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "54369c284baeadbeeba67162b3f52143d7345960659bde65355e81fa9927ef5a"
+    },
+    {
+      "id": "X007",
+      "category": "matrix_chinese_long",
+      "latex": "=2\\left(\\sin x\\cos\\frac{\\pi}{3}+\\cos x\\sin\\frac{\\pi}{3}\\right)=2\\sin\\left(x+\\frac{\\pi}{3}\\right)",
+      "original": "=2\\left(\\sin x\\cos\\frac{\\pi}{3}+\\cos x\\sin\\frac{\\pi}{3}\\right)=2\\sin\\left(x+\\frac{\\pi}{3}\\right)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "5394e52d1df3b33e9b889536e11b228928fcf1a9cd03df3e48ccc2d66c3126e6"
+    },
+    {
+      "id": "X008",
+      "category": "matrix_chinese_long",
+      "latex": "y=\\sqrt{x^2}=|x|=\\begin{cases}-x, & x<0, \\\\x, & x\\geqslant0,\\end{cases}",
+      "original": "y=\\sqrt{x^2}=|x|=\\begin{cases}-x, & x<0, \\\\x, & x\\geqslant0,\\end{cases}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "environment"
+      ],
+      "sha256": "3f284313b605beeda591915b31a4906dd381f343dd41815078e4a16e038e3ec0"
+    },
+    {
+      "id": "X009",
+      "category": "matrix_chinese_long",
+      "latex": "y=a^x(a>0，且a\\neq1)",
+      "original": "y=a^x(a>0，且a\\neq1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "75de6847a68acdd5f1c96dddcd446790cda1add2b4a2195fd68df9070a49cae9"
+    },
+    {
+      "id": "X010",
+      "category": "matrix_chinese_long",
+      "latex": "R=\\begin{cases}\n400x-\\frac{1}{2}x^2, & 0\\leqslant x\\leqslant 400, \\\\\n80\\ 000, & x>400.\n\\end{cases}",
+      "original": "R=\\begin{cases}\n400x-\\frac{1}{2}x^2, & 0\\leqslant x\\leqslant 400, \\\\\n80\\ 000, & x>400.\n\\end{cases}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "environment",
+        "long"
+      ],
+      "sha256": "1294be53d4403ad20c19e11210db91db744d4ed397b8f726b6ae9c70dab8a35c"
+    },
+    {
+      "id": "X011",
+      "category": "matrix_chinese_long",
+      "latex": "f(x)=\\begin{cases}x^{2}+2x-3, & x\\leqslant 0, \\\\-2+\\ln x, & x>0,\\end{cases}",
+      "original": "f(x)=\\begin{cases}x^{2}+2x-3, & x\\leqslant 0, \\\\-2+\\ln x, & x>0,\\end{cases}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "environment"
+      ],
+      "sha256": "bc4f7728e76bac1b461e3e800eaee0f936002efe0eddfe09d481a101b7b7d845"
+    },
+    {
+      "id": "X012",
+      "category": "matrix_chinese_long",
+      "latex": "B=\\{x \\mid x是8的约数\\}",
+      "original": "B=\\{x \\mid x是8的约数\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "c179751d14f3f6e5228d2477c26b6878fdb22f9fd021ce35eb18d3ed258cae2e"
+    },
+    {
+      "id": "X013",
+      "category": "matrix_chinese_long",
+      "latex": "\\cos(\\alpha-\\beta)=\\cos \\alpha\\cos \\beta+\\sin \\alpha\\sin \\beta. \\quad (\\mathrm{C}_{(\\alpha-\\beta)})",
+      "original": "\\cos(\\alpha-\\beta)=\\cos \\alpha\\cos \\beta+\\sin \\alpha\\sin \\beta. \\quad (\\mathrm{C}_{(\\alpha-\\beta)})",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "97b425d7933597405e4f738faeff98852e9bbe9fe21c6147f23fbffae35773b6"
+    },
+    {
+      "id": "X014",
+      "category": "matrix_chinese_long",
+      "latex": "M(x)=\\begin{cases}\n(x+1)^2, & x\\leqslant -1, \\\\\nx+1, & -1<x\\leqslant 0, \\\\\n(x+1)^2, & x>0.\n\\end{cases}",
+      "original": "M(x)=\\begin{cases}\n(x+1)^2, & x\\leqslant -1, \\\\\nx+1, & -1<x\\leqslant 0, \\\\\n(x+1)^2, & x>0.\n\\end{cases}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "environment",
+        "long"
+      ],
+      "sha256": "66604e26123aa895913121082e7a399786275b8d356c936a899454b20913e892"
+    },
+    {
+      "id": "X015",
+      "category": "matrix_chinese_long",
+      "latex": "y=a^x (a>0, 且a\\neq1)",
+      "original": "y=a^x (a>0, 且a\\neq1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "b4bf94f867ca0c4bc068deab4c7fb4f9ca8fcc102a6b8cefac480b8540fd1024"
+    },
+    {
+      "id": "X016",
+      "category": "matrix_chinese_long",
+      "latex": "a^{-\\frac{m}{n}}=\\frac{1}{a^{\\frac{m}{n}}}=\\frac{1}{\\sqrt[n]{a^m}}\\ (a>0,\\ m,\\ n\\in\\mathbf{N}^*,\\ n>1).",
+      "original": "a^{-\\frac{m}{n}}=\\frac{1}{a^{\\frac{m}{n}}}=\\frac{1}{\\sqrt[n]{a^m}}\\ (a>0,\\ m,\\ n\\in\\mathbf{N}^*,\\ n>1).",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "6322638a06c60c58a95da7afedb4e69f5845d2d934e3d1bc6a4c36b192473184"
+    },
+    {
+      "id": "X017",
+      "category": "matrix_chinese_long",
+      "latex": "\\{v\\mid v<v_1，或v>v_2\\}",
+      "original": "\\{v\\mid v<v_1，或v>v_2\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "caaa62bf5303f3d82153356aa3d00a53fffc9a686243007fafd99f733d70016c"
+    },
+    {
+      "id": "X018",
+      "category": "matrix_chinese_long",
+      "latex": "\\sqrt{a\\sqrt[3]{a}}=(a\\cdot a^{\\frac{1}{3}})^{\\frac{1}{2}}=(a^{\\frac{4}{3}})^{\\frac{1}{2}}=a^{\\frac{2}{3}}",
+      "original": "\\sqrt{a\\sqrt[3]{a}}=(a\\cdot a^{\\frac{1}{3}})^{\\frac{1}{2}}=(a^{\\frac{4}{3}})^{\\frac{1}{2}}=a^{\\frac{2}{3}}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "95202b0de99e758173f9e8c92c525729c6c8da4e9cba3906acb3be41c16973e0"
+    },
+    {
+      "id": "X019",
+      "category": "matrix_chinese_long",
+      "latex": "y=\\log_a x(a>0，且 a\\neq1)",
+      "original": "y=\\log_a x(a>0，且 a\\neq1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "6bf106a8d6e1d99130087891144bbf74af1f0dab1f83c95137412bbf92388bff"
+    },
+    {
+      "id": "X020",
+      "category": "matrix_chinese_long",
+      "latex": "h=110\\left|\\sin \\frac{\\pi}{48}\\sin\\left(\\frac{\\pi}{15}t-\\frac{\\pi}{48}\\right)\\right|,\\ 0\\leqslant t\\leqslant 30.",
+      "original": "h=110\\left|\\sin \\frac{\\pi}{48}\\sin\\left(\\frac{\\pi}{15}t-\\frac{\\pi}{48}\\right)\\right|,\\ 0\\leqslant t\\leqslant 30.",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "24fe948d49b19c1cd2193102a801664c3c2789640d34e031153776f6793ee773"
+    },
+    {
+      "id": "X021",
+      "category": "matrix_chinese_long",
+      "latex": "x=\\log_a y (a>0, 且a\\neq1)",
+      "original": "x=\\log_a y (a>0, 且a\\neq1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "ab217bcfdc487a09c7beeff0c8d12fd3d73afb1196ad2bfecb07bdcd7dccf0d3"
+    },
+    {
+      "id": "X022",
+      "category": "matrix_chinese_long",
+      "latex": "f(x)=\\sin\\left(x+\\frac{\\pi}{4}\\right)+2\\sin\\left(x-\\frac{\\pi}{4}\\right)-4\\cos 2x+3\\cos\\left(x+\\frac{3\\pi}{4}\\right)",
+      "original": "f(x)=\\sin\\left(x+\\frac{\\pi}{4}\\right)+2\\sin\\left(x-\\frac{\\pi}{4}\\right)-4\\cos 2x+3\\cos\\left(x+\\frac{3\\pi}{4}\\right)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "6314d567b4594b8d8ddb7d319ce45c885c90979e227c441c4cec4ed2cd71c121"
+    },
+    {
+      "id": "X023",
+      "category": "matrix_chinese_long",
+      "latex": "y=\\log_a x (a>0, 且a\\neq1)",
+      "original": "y=\\log_a x (a>0, 且a\\neq1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "73c62d0f3709ab35b8f459e0d64a66b86f659e5d9d849f635acd040922486bd0"
+    },
+    {
+      "id": "X024",
+      "category": "matrix_chinese_long",
+      "latex": "\\frac{\\tan \\alpha \\tan 2\\alpha}{\\tan 2\\alpha-\\tan \\alpha}+\\sqrt{3}(\\sin^2\\alpha-\\cos^2\\alpha)=2\\sin\\left(2\\alpha-\\frac{\\pi}{3}\\right)",
+      "original": "\\frac{\\tan \\alpha \\tan 2\\alpha}{\\tan 2\\alpha-\\tan \\alpha}+\\sqrt{3}(\\sin^2\\alpha-\\cos^2\\alpha)=2\\sin\\left(2\\alpha-\\frac{\\pi}{3}\\right)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "24f9e467cd91250b544cfc416e794081a338d1eefd9e70e1ec53ba33c998ed35"
+    },
+    {
+      "id": "X025",
+      "category": "matrix_chinese_long",
+      "latex": "B=\\{x \\mid x是两条对角线相等的平行四边形\\}",
+      "original": "B=\\{x \\mid x是两条对角线相等的平行四边形\\}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "c5d158573c197cd702bf19b7d345c7dbbfd1a4c8efa926af7eb236bd2754db45"
+    },
+    {
+      "id": "X026",
+      "category": "matrix_chinese_long",
+      "latex": "\\begin{align*}\n\\sin(\\alpha+k\\cdot 2\\pi)&=\\sin \\alpha, \\\\\n\\cos(\\alpha+k\\cdot 2\\pi)&=\\cos \\alpha, \\\\\n\\tan(\\alpha+k\\cdot 2\\pi)&=\\tan \\alpha,\n\\end{align*}",
+      "original": "\\begin{align*}\n\\sin(\\alpha+k\\cdot 2\\pi)&=\\sin \\alpha, \\\\\n\\cos(\\alpha+k\\cdot 2\\pi)&=\\cos \\alpha, \\\\\n\\tan(\\alpha+k\\cdot 2\\pi)&=\\tan \\alpha,\n\\end{align*}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "1fee3c1106a6ff8a1e0e8412793393a4e1b52b64d470a03fda0352f2369dff7d"
+    },
+    {
+      "id": "X027",
+      "category": "matrix_chinese_long",
+      "latex": "2k\\pi(k\\in\\mathbf{Z}且k\\neq0)",
+      "original": "2k\\pi(k\\in\\mathbf{Z}且k\\neq0)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "604bd73828135ca6622d6baf296dfd788c459fc84a0c8472593323147fec3617"
+    },
+    {
+      "id": "X028",
+      "category": "matrix_chinese_long",
+      "latex": "\\left(\\frac{16}{81}\\right)^{-\\frac{3}{4}}=\\left(\\frac{81}{16}\\right)^{\\frac{3}{4}}=\\left(\\frac{3^4}{2^4}\\right)^{\\frac{3}{4}}=\\left(\\frac{3}{2}\\right)^{4\\times\\frac{3}{4}}=\\left(\\frac{3}{2}\\right)^3=\\frac{27}{8}",
+      "original": "\\left(\\frac{16}{81}\\right)^{-\\frac{3}{4}}=\\left(\\frac{81}{16}\\right)^{\\frac{3}{4}}=\\left(\\frac{3^4}{2^4}\\right)^{\\frac{3}{4}}=\\left(\\frac{3}{2}\\right)^{4\\times\\frac{3}{4}}=\\left(\\frac{3}{2}\\right)^3=\\frac{27}{8}",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "7c502cba4fd6c2daa6925a82f9eaa22e00316df04ca7d88be66cbb44b6c7daac"
+    },
+    {
+      "id": "X029",
+      "category": "matrix_chinese_long",
+      "latex": "y=\\log_a (4-x) (a>0, 且a\\neq1)",
+      "original": "y=\\log_a (4-x) (a>0, 且a\\neq1)",
+      "source_file": "textbook-screening/vector-exec-20261210/final_chunks.jsonl",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "chinese_mixed"
+      ],
+      "sha256": "56060dddfaaf23c8f28aabdb469345b0046e58068f07fd549121e31e84cf6774"
+    },
+    {
+      "id": "X030",
+      "category": "matrix_chinese_long",
+      "latex": "\\overrightarrow{CB} = B - C = \\left(\\frac{r}{2}, \\frac{\\sqrt{3}r}{2}\\right) - \\left(-\\frac{r}{2}, \\frac{\\sqrt{3}r}{2}\\right) = \\left(\\frac{r}{2} + \\frac{r}{2}, \\frac{\\sqrt{3}r}{2} - \\frac{\\sqrt{3}r}{2}\\right) = \\left(r, 0\\right)",
+      "original": "\\overrightarrow{CB} = B - C = \\left(\\frac{r}{2}, \\frac{\\sqrt{3}r}{2}\\right) - \\left(-\\frac{r}{2}, \\frac{\\sqrt{3}r}{2}\\right) = \\left(\\frac{r}{2} + \\frac{r}{2}, \\frac{\\sqrt{3}r}{2} - \\frac{\\sqrt{3}r}{2}\\right) = \\left(r, 0\\right)",
+      "source_file": "backend/test/fixtures/round5-followup-guardrail.json",
+      "source_kind": "textbook_kb_chunk",
+      "normalization": "none",
+      "core": false,
+      "features": [
+        "long"
+      ],
+      "sha256": "f58013fa3fe35bfd02b940ab2cc440d88a54ace0edfc36505bce1dece4f5bb92"
+    }
+  ]
+}

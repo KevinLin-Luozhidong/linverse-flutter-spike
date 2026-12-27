@@ -14,8 +14,8 @@ dependencies:
     sdk: flutter
   # PDF: supports Android/iOS/Windows/macOS/Linux/Web(WASM). Requires Flutter 3.50 / Dart 3.14, iOS 15+, macOS 12+.
   pdfrx: 3.9.1
-  # Formula (native only): Dart FFI, Android/iOS/Windows/macOS/Linux. NO Web support.
-  # Web build uses a conditional-import stub; see docs/V0-toolchain.md BLOCKER-1.
+  flutter_math_fork: 0.7.4
+  # Retain the V0 native baseline; V1 uses flutter_math_fork.
   ratex_flutter: 0.1.16
 
 dev_dependencies:
@@ -26,6 +26,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/sample.pdf
+    - assets/formula_samples.json
   # ratex_flutter requires the host app to declare its KaTeX fonts explicitly.
   fonts:
     - family: KaTeX_AMS
