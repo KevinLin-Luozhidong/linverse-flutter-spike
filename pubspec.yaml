@@ -15,10 +15,11 @@ dependencies:
   # PDF: supports Android/iOS/Windows/macOS/Linux/Web(WASM). Requires Flutter 3.50 / Dart 3.14, iOS 15+, macOS 12+.
   pdfrx: 3.9.1
   flutter_math_fork: 0.7.4
-  # Retain the V0 native baseline; V1 uses flutter_math_fork.
+  web: 1.1.2
   ratex_flutter: 0.1.16
 
 dev_dependencies:
+  crypto: 3.0.8
   flutter_test:
     sdk: flutter
 

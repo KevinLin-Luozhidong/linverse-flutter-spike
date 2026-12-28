@@ -1,22 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_math_fork/flutter_math.dart' as tex;
+import 'formula_native.dart' if (dart.library.js_interop) 'formula_web.dart';
 
 import 'spike_data.dart';
 
-Widget formula(String source, {VoidCallback? onFailure}) {
-  return SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: tex.Math.tex(
-      source,
-      mathStyle: tex.MathStyle.display,
-      onErrorFallback: (_) {
-        onFailure?.call();
-        return Text('暂无法渲染：$source', style: const TextStyle(color: Colors.red));
-      },
-    ),
-  );
-}
+Widget formula(String source, {VoidCallback? onFailure}) =>
+    buildFormula(source, onFailure: onFailure);
 
 class FormulaPage extends StatefulWidget {
   const FormulaPage({super.key});
